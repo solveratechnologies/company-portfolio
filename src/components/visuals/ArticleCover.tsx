@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { Article } from "@/types/article";
+import { articlePhotos } from "@/data/photos";
 import { cn } from "@/lib/utils";
 
 const toneBg = {
@@ -7,9 +9,34 @@ const toneBg = {
   ink: "bg-gradient-to-br from-ink via-ink-2 to-ink-3",
 } as const;
 
-/** Generative, on-brand cover art for articles — no stock imagery. */
-export function ArticleCover({ article, className, showCategory = true }: { article: Pick<Article, "cover" | "category" | "title">; className?: string; showCategory?: boolean }) {
+/** Article cover: a relevant photo when one is set in data/photos, otherwise generative on-brand art. */
+export function ArticleCover({
+  article,
+  className,
+  showCategory = true,
+  sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
+  priority,
+}: {
+  article: Pick<Article, "slug" | "cover" | "category" | "title">;
+  className?: string;
+  showCategory?: boolean;
+  sizes?: string;
+  priority?: boolean;
+}) {
   const { tone, motif } = article.cover;
+  const photo = articlePhotos[article.slug];
+  if (photo) {
+    return (
+      <div aria-hidden className={cn("relative overflow-hidden bg-paper", className)}>
+        <Image src={photo.src} alt="" fill sizes={sizes} priority={priority} className="object-cover" />
+        {showCategory && (
+          <span className="absolute left-4 top-4 rounded-full bg-ink/55 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-white backdrop-blur">
+            {article.category}
+          </span>
+        )}
+      </div>
+    );
+  }
   return (
     <div aria-hidden className={cn("relative overflow-hidden", toneBg[tone], className)}>
       <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">

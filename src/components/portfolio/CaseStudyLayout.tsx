@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { AlertTriangle, CheckCircle2, Lightbulb, Target } from "lucide-react";
 import type { Project } from "@/types/project";
 import { statusLabel } from "@/data/projects";
+import { projectCover } from "@/data/photos";
 import { getContent, getServiceMap } from "@/content";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, Section } from "@/components/ui/Container";
@@ -35,6 +36,7 @@ export async function CaseStudyLayout({ project }: { project: Project }) {
     .slice(0, 2)
     .map(({ item }) => item);
   const isClient = project.status === "client";
+  const cover = projectCover(project);
 
   return (
     <>
@@ -63,9 +65,9 @@ export async function CaseStudyLayout({ project }: { project: Project }) {
       <Section className="pt-12! md:pt-16!">
         <Container>
           <figure data-reveal className="overflow-hidden rounded-[1.75rem] border border-line">
-            <ProjectVisual spec={project.cover} priority className="aspect-[16/9] md:aspect-[21/9]" sizes="100vw" />
+            <ProjectVisual spec={cover} priority className="aspect-[16/9] md:aspect-[21/9]" sizes="100vw" />
             <figcaption id="cover-caption" className="border-t border-line bg-paper px-5 py-3 text-sm text-muted">
-              {project.cover.caption}
+              {cover.caption}
             </figcaption>
           </figure>
 

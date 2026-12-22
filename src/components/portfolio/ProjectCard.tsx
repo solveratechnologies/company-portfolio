@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { Project } from "@/types/project";
 import { statusLabel } from "@/data/projects";
+import { projectCover } from "@/data/photos";
 import { Badge } from "@/components/ui/Badge";
 import { ProjectVisual } from "@/components/visuals/UIMockup";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,7 @@ export function ProjectCard({ project, index = 0, size = "default", headingLevel
       className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition-[border-color,box-shadow] duration-300 hover:border-brand/30 hover:shadow-[0_24px_48px_-28px_rgb(16_24_32/0.35)]"
     >
       <div className={cn("relative overflow-hidden border-b border-line", size === "large" ? "aspect-[16/10]" : "aspect-[16/11]")}>
-        <ProjectVisual spec={project.cover} className="size-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+        <ProjectVisual spec={projectCover(project)} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="size-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
         <span className="absolute right-4 top-4 flex size-10 translate-y-1 items-center justify-center rounded-full bg-ink text-white opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
           <ArrowUpRight aria-hidden className="size-4" />
         </span>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
@@ -9,6 +10,7 @@ import { Container, Section } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { UIMockup } from "@/components/visuals/UIMockup";
+import { servicePhotos } from "@/data/photos";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { cn } from "@/lib/utils";
 import type { VisualKind } from "@/types/project";
@@ -92,7 +94,13 @@ export default async function ServicesPage() {
                 </div>
               </div>
               <div data-reveal className={cn(reversed && "lg:order-1")}>
-                <UIMockup kind={visuals[s.slug].kind} label={visuals[s.slug].label} className="aspect-[4/3] rounded-[1.75rem] border border-line" />
+                {servicePhotos[s.slug] ? (
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-line bg-paper">
+                    <Image src={servicePhotos[s.slug].src} alt={servicePhotos[s.slug].alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                  </div>
+                ) : (
+                  <UIMockup kind={visuals[s.slug].kind} label={visuals[s.slug].label} className="aspect-[4/3] rounded-[1.75rem] border border-line" />
+                )}
               </div>
             </Container>
           </Section>

@@ -116,7 +116,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
       <Section spacing="tight">
         <Container>
           <div data-reveal>
-            <ArticleCover article={article} showCategory={false} className="aspect-[21/9] rounded-[1.75rem]" />
+            <ArticleCover article={article} showCategory={false} sizes="(min-width: 1280px) 1200px, 100vw" priority className="aspect-[21/9] rounded-[1.75rem]" />
           </div>
           <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_260px] lg:gap-16">
             <article data-reveal className="max-w-[68ch] text-[1.075rem] leading-[1.75] text-ink/80">

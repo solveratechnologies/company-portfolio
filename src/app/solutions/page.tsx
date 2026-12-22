@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, Lock, Plug } from "lucide-react";
@@ -11,6 +12,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { ProcessSteps } from "@/components/services/ServiceBlocks";
 import { UIMockup } from "@/components/visuals/UIMockup";
+import { solutionPhotos } from "@/data/photos";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ProblemCards, type ProblemCard } from "@/components/solutions/ProblemCards";
 import { BuildCards, type BuildCard } from "@/components/solutions/BuildCards";
@@ -40,9 +42,9 @@ const builds: BuildCard[] = [
 ];
 
 const scenarios = [
-  { kind: "portal" as const, title: "Operations portal for a field service team", text: "Jobs, technician updates and customer status in one place, with invoicing exports.", href: "/work/field-service-operations-portal" },
-  { kind: "dashboard" as const, title: "Front-desk dashboard for a clinic", text: "Today's appointments, outstanding intake forms and reminders at a glance.", href: "/work/clinic-intake-automation" },
-  { kind: "document" as const, title: "Document review tool for finance", text: "Extracted invoice data checked side by side with the source before export.", href: "/work/invoice-data-extraction" },
+  { kind: "portal" as const, photo: solutionPhotos["field-service-portal"], title: "Operations portal for a field service team", text: "Jobs, technician updates and customer status in one place, with invoicing exports.", href: "/work/field-service-operations-portal" },
+  { kind: "dashboard" as const, photo: solutionPhotos["clinic-front-desk"], title: "Front-desk dashboard for a clinic", text: "Today's appointments, outstanding intake forms and reminders at a glance.", href: "/work/clinic-intake-automation" },
+  { kind: "document" as const, photo: solutionPhotos["finance-document-review"], title: "Document review tool for finance", text: "Extracted invoice data checked side by side with the source before export.", href: "/work/invoice-data-extraction" },
 ];
 
 export default async function SolutionsPage() {
@@ -105,7 +107,13 @@ export default async function SolutionsPage() {
             {scenarios.map((s, i) => (
               <li key={s.title} data-reveal style={{ "--i": i } as CSSProperties}>
                 <Link href={s.href} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line transition-[border-color,box-shadow] hover:border-brand/30 hover:shadow-[0_24px_48px_-28px_rgb(16_24_32/0.35)]">
-                  <UIMockup kind={s.kind} label={s.title} className="aspect-[16/11] border-b border-line" />
+                  {s.photo ? (
+                    <div className="relative aspect-[16/11] overflow-hidden border-b border-line bg-paper">
+                      <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+                    </div>
+                  ) : (
+                    <UIMockup kind={s.kind} label={s.title} className="aspect-[16/11] border-b border-line" />
+                  )}
                   <div className="flex flex-1 flex-col p-6">
                     <Badge tone="warning" className="w-fit">
                       Concept

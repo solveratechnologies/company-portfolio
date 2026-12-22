@@ -10,14 +10,14 @@ import { Container } from "@/components/ui/Container";
 export type IndustryCard = { slug: string; name: string; summary: string };
 
 const industryPhotos: Record<string, { src: string; alt: string }> = {
-  "ecommerce-retail": { src: "/images/industries/ecommerce-retail.jpg", alt: "A sunlit retail counter with folded clothing and a laptop" },
-  "restaurants-hospitality": { src: "/images/industries/restaurants-hospitality.jpg", alt: "Round marble tables set with glasses and dark plates in a softly lit modern restaurant" },
-  "professional-services": { src: "/images/industries/professional-services.jpg", alt: "A quiet advisory desk with a notebook and laptop" },
-  "real-estate": { src: "/images/industries/real-estate.jpg", alt: "A bright apartment interior with house keys on a table" },
-  healthcare: { src: "/images/industries/healthcare.jpg", alt: "A calm clinic reception with soft seating" },
-  education: { src: "/images/industries/education.jpg", alt: "A learning table with books, a notebook, and a laptop" },
-  "startups-saas": { src: "/images/industries/startups-saas.jpg", alt: "A product studio desk with a laptop and a small plant" },
-  "financial-services": { src: "/images/industries/financial-services.jpg", alt: "A refined office desk with a closed folder and a pen" },
+  "ecommerce-retail": { src: "/images/industries/ecommerce-retail-tech.jpg", alt: "A shopper browsing a product page on an online store with a card in hand" },
+  "restaurants-hospitality": { src: "/images/industries/restaurants-hospitality-tech.jpg", alt: "A restaurant team member placing an order on a touchscreen POS at the counter" },
+  "professional-services": { src: "/images/industries/professional-services-tech.jpg", alt: "A consultant presenting charts on a large screen to colleagues" },
+  "real-estate": { src: "/images/industries/real-estate-tech.jpg", alt: "A property agent using a tablet in a residential neighbourhood" },
+  healthcare: { src: "/images/industries/healthcare-tech.jpg", alt: "A doctor reviewing a patient's scans on a tablet in a clinic" },
+  education: { src: "/images/industries/education-tech.jpg", alt: "Students learning together around a laptop" },
+  "startups-saas": { src: "/images/industries/startups-saas-tech.jpg", alt: "A developer working on code across multiple monitors" },
+  "financial-services": { src: "/images/industries/financial-services-tech.jpg", alt: "A professional reviewing financial charts and dashboards on a laptop" },
 };
 
 function photoFor(slug: string) {
